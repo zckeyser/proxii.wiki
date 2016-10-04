@@ -1,4 +1,4 @@
-## Proxii
+## What is Proxii?
 Proxii is a library which can be used to easily implement the [proxy pattern](https://en.wikipedia.org/wiki/Proxy_pattern) to inject behavior between an interface and its implementation. Proxii utilizes a fluid interface to make code utilizing it more readable, and has a variety of different behaviors available to change things going into or out of functions, as well as options to filter what methods get intercepted. Proxii is built over Castle's [DynamicProxy](http://www.castleproject.org/projects/dynamicproxy/) library.
 
 ## Installation
