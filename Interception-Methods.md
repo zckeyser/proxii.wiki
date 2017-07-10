@@ -25,9 +25,7 @@ var methodInfoArgsProxy = Proxii.Proxy\<IFoo, Foo>()
                             .AfterInvoke((method, args) =>
                                 {
                                     // all args combined into a single space delimited string
-                                    var argString = args.Select(arg => arg.ToString())
-                                                        .Aggregate("", (curr, next) => curr + next + " ")
-                                                        .Trim();
+                                    var argString = string.Join(" ", args.Select(arg => arg.ToString()));
 
                                     Console.WriteLine("{0} is hit by {1}!", method.Name, argString);
                                 }
@@ -62,9 +60,7 @@ var methodInfoArgsProxy = Proxii.Proxy\<IFoo, Foo>()
                             .BeforeInvoke((method, args) =>
                                 {
                                     // all args combined into a single space delimited string
-                                    var argString = args.Select(arg => arg.ToString())
-                                                        .Aggregate("", (curr, next) => curr + next + " ")
-                                                        .Trim();
+                                    var argString = string.Join(" ", args.Select(arg => arg.ToString()));
 
                                     Console.WriteLine("{0} is hit by {1}!", method.Name, argString);
                                 }
@@ -88,7 +84,7 @@ var proxy = Proxii.Proxy\<IFoo, Foo>()
                 .Create();
 
 proxy.ThrowArgumentException(); // logs "Caught an exception :("
-proxy.ThrowIndexOutOfRangeException(); // doesn't get caught -- crashes
+proxy.ThrowIndexOutOfRangeException(); // doesn't get caught -- throws through
 ```
 
 ## ChangeArguments(Func\<T, T> modifier), ChangeArguments(Func\<T1, T2, Tuple\<T1, T2>> modifier)
